@@ -69,6 +69,8 @@ export const API_URL = ((import.meta.env.VITE_API_URL as string | undefined) ?? 
 
 // Typed by staff, kept for this browser tab only. Never part of the build.
 export const setAdminKey = (key: string) => sessionStorage.setItem("admin-key", key);
+// A request header can only carry plain characters: copied password dots would break fetch.
+export const isAdminKey = (key: string) => /^[\x20-\x7e]+$/.test(key);
 
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {
@@ -81,7 +83,7 @@ async function send(path: string, method: string, body?: unknown): Promise<Respo
   const headers: Record<string, string> = {};
   if (body && !form) headers["Content-Type"] = "application/json";
   const key = sessionStorage.getItem("admin-key");
-  if (key && /^\/(admin|ai)\//.test(path)) headers["X-Admin-Key"] = key;
+  if (key && isAdminKey(key) && /^\/(admin|ai)\//.test(path)) headers["X-Admin-Key"] = key;
   const res = await fetch(`${API_URL}/api${path}`, {
     method,
     headers,

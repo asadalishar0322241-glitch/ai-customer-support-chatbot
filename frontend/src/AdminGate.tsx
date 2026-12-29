@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { api, ApiError, setAdminKey } from "./api";
+import { api, ApiError, isAdminKey, setAdminKey } from "./api";
 import { ErrorText, Field } from "./ui";
 
 /** Asks for the admin key when the backend refuses the dashboard. */
@@ -32,6 +32,8 @@ export default function AdminGate({ children }: { children: ReactNode }) {
       onSubmit={(e) => {
         e.preventDefault();
         setError("");
+        if (!isAdminKey(key.trim()))
+          return setError("That is not the key: dots or other symbols were copied. Copy the key itself.");
         setAdminKey(key.trim());
         void check(true);
       }}
