@@ -57,7 +57,8 @@ Tests: `.\.venv\Scripts\python.exe -m pytest` in `backend`, `npm run build` in `
   and `CORS_ORIGINS` (the dashboard address), then run `npx vercel --prod`.
 - `frontend`: set `VITE_API_URL` to the backend address, then run `npx vercel --prod`.
 
-The dashboard asks for the admin key when you open it.
+The dashboard asks for the admin key when you open it. For a public demo with made-up data only,
+`OPEN_ADMIN=true` on the backend removes the login: anyone can then read and change everything.
 
 **Alternatives:** [render.yaml](render.yaml) is a Render Blueprint for the backend (Render may ask
 for a card). For your own server see [DEPLOYMENT.md](DEPLOYMENT.md).

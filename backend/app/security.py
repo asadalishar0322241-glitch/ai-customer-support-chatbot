@@ -13,6 +13,8 @@ _hits: dict[str, deque] = defaultdict(deque)
 
 
 def require_admin(request: Request):
+    if config.open_admin:
+        return
     key = config.admin_api_key
     if key:
         if secrets.compare_digest(request.headers.get("x-admin-key", "").encode(), key.encode()):

@@ -14,6 +14,7 @@ class Config(BaseSettings):
     database_url: str = "sqlite:///./support.db"
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     admin_api_key: str = ""
+    open_admin: bool = False  # public demo only: anyone can use the dashboard without a key
     rate_limit_per_minute: int = 30
     groq_api_key: str = ""
 
