@@ -51,11 +51,16 @@ Tests: `.\.venv\Scripts\python.exe -m pytest` in `backend`, `npm run build` in `
 
 ## Deploy
 
-- **Backend on Render:** create a Blueprint from [render.yaml](render.yaml). Set `ADMIN_API_KEY`
-  (a long random value) and `CORS_ORIGINS` (your dashboard and website addresses, comma separated).
-- **Frontend on Vercel:** deploy `frontend` with `VITE_API_URL` set to the backend address.
-  The dashboard asks for the admin key when you open it.
-- **Your own server:** see [DEPLOYMENT.md](DEPLOYMENT.md).
+**Vercel (used for the live demo, no card needed)**, as two projects:
 
-Render's free plan erases the disk on restart, so conversations and edits are lost and the demo
-data comes back.
+- `backend`: set `DATABASE_URL=sqlite:////tmp/support.db`, `ADMIN_API_KEY` (a long random value)
+  and `CORS_ORIGINS` (the dashboard address), then run `npx vercel --prod`.
+- `frontend`: set `VITE_API_URL` to the backend address, then run `npx vercel --prod`.
+
+The dashboard asks for the admin key when you open it.
+
+**Alternatives:** [render.yaml](render.yaml) is a Render Blueprint for the backend (Render may ask
+for a card). For your own server see [DEPLOYMENT.md](DEPLOYMENT.md).
+
+On Vercel and on Render's free plan the SQLite database is temporary: conversations and edits are
+lost, and the demo data comes back. Use a hosted database for real customers.
